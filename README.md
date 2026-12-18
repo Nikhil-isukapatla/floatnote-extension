@@ -1,107 +1,81 @@
-# FloatNote — Your Personal Internet Memory
+# FloatNote + Recall
 
-> **"Capture anything. Remember everything. Never leave your tab."**
+> Capture anything. Remember everything. Never leave your tab.
 
-**FloatNote** is a privacy-first, local-first Google Chrome extension (Manifest V3) combining an Apple Notes-inspired floating notes editor with **Recall**, a searchable personal internet memory library for saving highlights, links, code snippets, images, and screenshots directly inside any webpage.
+**FloatNote** is a local-first Google Chrome extension (Manifest V3) combining an Apple Notes-inspired floating notes workspace with **Recall**, a searchable personal internet memory library for saving highlights, links, code snippets, images, and screenshots directly inside supported webpages.
 
----
+## Status
 
-## Key Features
+Implemented **v1.0.0** across Phases 1–4 (MVP, Organization, Advanced Capture & Workspace, Hardening & Packaging). Automated TypeScript, ESLint, Prettier, Vitest (26/26), production build, and Playwright Chrome E2E tests (2/2) pass locally; live manual checks in Chrome for right-click context menus, OS-level shortcuts, visible-tab screenshots, and browser restart persistence are documented in [docs/ROADMAP.md](./docs/ROADMAP.md).
+
+## Features
 
 ### FloatNote (Floating Notes)
-- **Shadow DOM Floating Launcher**: Draggable 46px icon anchored bottom-right by default, clamping inside viewport bounds, remembering preferred position, avoiding duplicate injection on SPAs, and configurable per-site or globally.
-- **Draggable & Resizable Floating Panel**: 400 × 580 px default floating workspace over any supported webpage with Minimize, In-Page Fullscreen Expand, Dedicated Full-Page Workspace Tab, and Close without losing unsaved edits.
-- **TipTap Rich-Text Editor**: Bold, italic, underline, strikethrough, headings (H1–H3), bullet lists, numbered lists, interactive checklists, text & highlight colors, blockquotes, inline code, code blocks, hyperlinks, tables, horizontal dividers, undo/redo, and clipboard/drag-and-drop image attachments.
-- **Apple Notes-Inspired Organization**: Auto-generated titles from first line (plus manual rename), pin notes, favorites, archives, custom collections/folders, tags, sort by modified/created/title, and Recently Deleted (restore or confirmed permanent delete).
-- **Reliable Auto-Save & Sync**: 450 ms debounced auto-save with saving indicators, unfinished draft recovery, cross-tab synchronization via `chrome.storage.onChanged`, and optimistic concurrency conflict detection (`Keep Mine`, `Load Latest`, `Save Both`).
+- **Shadow DOM Floating Launcher**: Draggable 46 px rounded icon anchored bottom-right by default, clamping within viewport boundaries, remembering position, avoiding duplicate SPA injection, and configurable globally or per domain.
+- **Floating Dashboard (`400 × 580`)**: Draggable and resizable in-page panel with Minimize pill, Fullscreen Expand, Dedicated Workspace tab (`workspace.html`), and Close without losing unsaved edits.
+- **TipTap Rich-Text Editor**: Bold, italic, underline, strikethrough, headings (H1–H3), bullet/numbered/interactive checklists, text & highlight colors, blockquotes, inline code & code blocks, hyperlinks, tables, horizontal dividers, undo/redo, and clipboard/drag-and-drop/picker image attachments.
+- **Notes Organization**: Auto-title from first line + manual rename, pin, favorite, duplicate, archive, shared folders/collections, tags, sort by modified/created/title, and Recently Deleted (restore or confirmed permanent delete).
+- **Auto-Save & Cross-Tab Sync**: 450 ms debounced auto-save with saving indicators, draft recovery, `chrome.storage.onChanged` cross-tab sync pulses, and optimistic concurrency conflict resolution (`Keep Mine`, `Load Latest`, `Save Both`).
 
 ### Recall (Personal Internet Memory)
-- **Text Capture**: Right-click selected text (`Save selection to Recall`, `Save selection as New Note`) or use `Alt+Shift+S`. Preserves source URL, title, domain, and capture timestamp.
+- **Text & Code Capture**: Right-click selected text (`Save selection to Recall`, `Save selection as New Note`, `Save selection as Code Snippet`) or `Alt+Shift+S` with automatic source title, URL, domain, and timestamp.
 - **Link Capture**: Save pages/links with duplicate URL detection, descriptions, tags, and one-click source reopening.
-- **Code Snippet Capture**: Save formatted code with programming language selection, monospace rendering, and one-click Copy Code.
-- **Image Capture**: Right-click images (`Save image to Recall`) with graceful CORS fallback if a site blocks local binary fetching.
-- **Visible-Tab Screenshot & Cropping**: Capture visible viewport on explicit user click with interactive canvas cropper; insert into notes or save to Recall.
-- **On This Page**: Automatically surfaces relevant previously saved notes and Recall captures matching the current exact URL or domain.
+- **Image & Screenshot Capture**: Right-click image capture (with CORS graceful fallback) and explicit visible-tab screenshot capture with interactive canvas cropping.
+- **On This Page**: Automatically surfaces previously saved notes and Recall captures matching the current exact URL or domain.
+- **Unified Search & Portability**: Global keyword search (`Ctrl+K`) with highlighting, type/date/domain/folder/tag filters, and search history; export `.txt`, `.md`, or full `.json` backups (with attachments) and validated JSON import.
+- **Toolbar Fallback & Themes**: Full fallback UI in the Chrome toolbar popup (`popup.html`) for restricted `chrome://` / Chrome Web Store pages, plus Light (`#FFFEFA`), Dark (`#18181B`), and System themes.
 
-### Unified Search, Backup & Privacy
-- **Global Search (`Ctrl+K`)**: Instant local keyword search across titles, body content, URLs, domains, tags, captions, code snippets, and personal comments—with keyword highlighting, type/date/domain/folder/tag filters, keyboard navigation, and recent search history.
-- **Import & Export**: Export individual items as `.txt` or `.md`, or export/import complete structured `.json` backups including attachments.
-- **Toolbar Fallback & Dedicated Workspace**: Full interactive fallback in the Chrome toolbar popup on restricted pages (`chrome://`, Chrome Web Store) and a dedicated multi-pane `workspace.html` page.
+## Stack
 
----
-
-## Technology Stack
-
-- **Extension Platform**: Chrome Manifest V3
-- **Frontend**: React 18, TypeScript (`strict: true`), Tailwind CSS, Lucide React
-- **Rich-Text Engine**: TipTap + DOMPurify HTML sanitization
-- **State & Persistence**: Zustand + Dexie.js (extension-origin IndexedDB) + Chrome Storage API
-- **Build & QA**: Vite (dual bundle: extension pages/SW + self-contained IIFE Shadow DOM content script), ESLint, Prettier, Vitest, Playwright, GitHub Actions
-
----
+- **Platform**: Chrome Extension Manifest V3
+- **Frontend**: React 18, TypeScript (strict), Tailwind CSS, Lucide React
+- **Editor & Sanitization**: TipTap + DOMPurify (with allowlist Service Worker fallback)
+- **State & Storage**: Zustand + Dexie.js (extension-origin IndexedDB) + Chrome Storage API
+- **Build & QA**: Vite (extension pages/SW + IIFE Shadow DOM content script), ESLint, Prettier, Vitest, Playwright, GitHub Actions
 
 ## Installation & Development
 
-### Prerequisites
-- Node.js 20 LTS or 22 LTS (`node -v`) and `npm`
-- Google Chrome (for loading the unpacked extension)
-
-### Setup
 ```bash
 npm install
-```
-
-### Commands
-```bash
-npm run typecheck     # Run TypeScript strict checking (browser + node configs)
-npm run lint          # Run ESLint across all TypeScript/React files
-npm run format:check  # Check Prettier formatting
-npm test              # Run Vitest unit & component tests
-npm run test:e2e      # Run Playwright Chromium extension integration tests (after build)
-npm run build         # Generate extension PNG icons and build dist/
+npm run typecheck     # TypeScript strict checks (browser + node configs)
+npm run lint          # ESLint check
+npm run format:check  # Prettier formatting check
+npm test              # Vitest unit & component suite (26 tests)
+npm run test:e2e      # Playwright Chrome E2E extension suite (2 specs; requires built dist/)
+npm run build         # Generate PNG icons and build dist/
 npm run build:zip     # Build dist/ and package Chrome Web Store ZIP into release/
+npm run verify        # Run typecheck, lint, format:check, test, and build
 ```
 
----
+## Load Unpacked in Chrome
 
-## Load Unpacked in Google Chrome
-
-1. Run `npm run build` to produce the `dist/` directory.
-2. Open Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select the generated `dist/` folder inside this repository.
-5. Pin **FloatNote** in the Chrome toolbar for one-click fallback access on restricted pages (`chrome://`, Chrome Web Store).
-
----
+1. Run `npm run build` to generate `dist/` (containing `manifest.json` at its root).
+2. Open `chrome://extensions` in Google Chrome.
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select the `dist/` directory.
+5. Pin **FloatNote** in the toolbar for restricted-page fallback and quick popup access.
 
 ## Permissions & Privacy
 
-FloatNote is **100% local-first**—no accounts, no backend servers, no analytics, and no automatic webpage scraping or browsing history collection.
+FloatNote is **100% local-first** with zero backend, zero accounts, zero analytics, and zero background webpage or browsing-history collection.
 
 | Permission | Purpose |
 | --- | --- |
-| `storage` | Persist lightweight user preferences, launcher coordinates, excluded domains, and cross-tab sync pulses locally. |
-| `contextMenus` | Provide right-click actions (`Save selection to Recall`, `Save image to Recall`, etc.) triggered only when you click them. |
-| `activeTab` | Read active tab title/URL and capture visible-tab screenshots strictly on explicit user action (popup/command/menu). |
-| `optional_host_permissions: ["<all_urls>"]` | Optional user-granted permission enabling screenshot capture directly from the in-page floating panel button. |
-| `content_scripts` (`http://*/*`, `https://*/*`) | Injects the Shadow DOM floating launcher on supported pages (exits immediately if disabled globally or domain is excluded). |
+| `storage` | Store lightweight preferences, launcher coordinates, excluded domains, and cross-tab sync pulses locally. |
+| `contextMenus` | Register `"FloatNote"` right-click actions triggered strictly on user click. |
+| `activeTab` | Read active tab metadata and capture visible-tab screenshots on explicit user gesture. |
+| `optional_host_permissions: ["<all_urls>"]` | Optional user-granted permission for capturing screenshots directly from the in-page floating panel. |
+| `content_scripts` (`http://*/*`, `https://*/*`) | Mount the Shadow DOM launcher on supported sites (exits immediately if globally disabled or domain excluded). |
 
-See [PRIVACY.md](./PRIVACY.md) and [ARCHITECTURE.md](./ARCHITECTURE.md) for security boundaries, Shadow DOM isolation notes, and local storage limitations.
-
----
+See [PRIVACY.md](./PRIVACY.md), [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md), and [docs/ROADMAP.md](./docs/ROADMAP.md).
 
 ## Known Limitations
 
-- Chrome blocks content-script injection on internal pages (`chrome://*`, `edge://*`, `devtools://*`, `about:*`) and the Chrome Web Store; use the **Toolbar Popup** or **Full-Page Workspace** (`workspace.html`) on those pages.
-- Cross-origin image servers without CORS headers may prevent storing a local binary blob copy via context-menu image fetch; FloatNote safely falls back to storing the source URL and attribution instead of bypassing browser security.
-- Local IndexedDB storage is unencrypted at rest on the user's OS profile, and uninstalling the extension removes local browser storage. Regularly export `.json` backups from Settings.
-- Shadow DOM provides CSS/DOM isolation rather than a security sandbox against a malicious host webpage script. Use the dedicated extension-origin **Workspace** for highly sensitive notes.
-
----
+- Chrome blocks content-script injection on `chrome://`, `devtools://`, and Chrome Web Store pages (covered by the toolbar popup fallback and `workspace.html`).
+- Cross-origin image servers without CORS headers block local binary fetches; FloatNote falls back to storing the source URL and attribution safely.
+- Local browser IndexedDB is unencrypted at rest, and uninstalling the extension removes local storage (export `.json` backups from Settings).
+- Shadow DOM provides CSS/layout isolation, not a security boundary against compromised webpage scripts; use the extension-origin Workspace (`workspace.html`) for sensitive notes.
 
 ## Roadmap
 
-- Optional end-to-end encrypted local vault / passphrase lock
-- Optional user-configured sync adapter (WebDAV / cloud drive)
-- Optional local or user-supplied AI summarization & semantic search
-- Canvas / handwriting sketch attachments
+See [docs/ROADMAP.md](./docs/ROADMAP.md) for implemented phases and planned future capabilities (optional encrypted vault, user-configured sync, AI summaries/semantic search, and drawing).
