@@ -1,0 +1,36 @@
+# Existing unrelated folder in workspace
+DSA-with-Python/
+
+# Dependencies
+node_modules/
+
+# Build & distribution artifacts
+dist/
+release/
+*.zip
+
+# TypeScript & tooling caches
+*.tsbuildinfo
+.eslintcache
+
+# Testing artifacts
+coverage/
+test-results/
+playwright-report/
+.playwright/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*
