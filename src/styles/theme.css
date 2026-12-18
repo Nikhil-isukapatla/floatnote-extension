@@ -1,0 +1,249 @@
+.fn-theme-root {
+  --fn-bg: #fffefa;
+  --fn-bg-secondary: #f5f5f7;
+  --fn-text: #1c1c1e;
+  --fn-text-secondary: #71717a;
+  --fn-accent: #eab308;
+  --fn-accent-hover: #ca8a04;
+  --fn-border: #e5e7eb;
+  --fn-danger: #dc2626;
+
+  color: var(--fn-text);
+  background-color: var(--fn-bg);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+.fn-theme-root.dark {
+  --fn-bg: #18181b;
+  --fn-bg-secondary: #27272a;
+  --fn-text: #fafafa;
+  --fn-text-secondary: #a1a1aa;
+  --fn-accent: #facc15;
+  --fn-accent-hover: #eab308;
+  --fn-border: #3f3f46;
+  --fn-danger: #ef4444;
+}
+
+.fn-theme-root *,
+.fn-theme-root *::before,
+.fn-theme-root *::after {
+  box-sizing: border-box;
+}
+
+/* Custom subtle scrollbars */
+.fn-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.fn-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.fn-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.28);
+  border-radius: 9999px;
+}
+
+.fn-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.48);
+}
+
+/* Font scale adjustments */
+.fn-font-sm .fn-editor-prose {
+  font-size: 13px;
+}
+
+.fn-font-md .fn-editor-prose {
+  font-size: 14px;
+}
+
+.fn-font-lg .fn-editor-prose {
+  font-size: 16px;
+}
+
+/* TipTap Editor Styling */
+.fn-editor-prose .ProseMirror {
+  outline: none;
+  min-height: 180px;
+  color: var(--fn-text);
+  word-break: break-word;
+}
+
+.fn-editor-prose .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--fn-text-secondary);
+  pointer-events: none;
+  height: 0;
+  opacity: 0.75;
+}
+
+.fn-editor-prose .ProseMirror h1 {
+  font-size: 1.45em;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0.65em 0 0.35em;
+}
+
+.fn-editor-prose .ProseMirror h2 {
+  font-size: 1.22em;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0.6em 0 0.3em;
+}
+
+.fn-editor-prose .ProseMirror h3 {
+  font-size: 1.08em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0.5em 0 0.25em;
+}
+
+.fn-editor-prose .ProseMirror p {
+  margin: 0.35em 0;
+}
+
+.fn-editor-prose .ProseMirror ul:not([data-type='taskList']) {
+  list-style-type: disc;
+  padding-left: 1.35em;
+  margin: 0.4em 0;
+}
+
+.fn-editor-prose .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.35em;
+  margin: 0.4em 0;
+}
+
+.fn-editor-prose .ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0.15em;
+  margin: 0.45em 0;
+}
+
+.fn-editor-prose .ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+  margin: 0.25em 0;
+}
+
+.fn-editor-prose .ProseMirror ul[data-type='taskList'] li > label {
+  flex: 0 0 auto;
+  margin-top: 0.22em;
+  user-select: none;
+}
+
+.fn-editor-prose .ProseMirror ul[data-type='taskList'] li > label input[type='checkbox'] {
+  accent-color: var(--fn-accent);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.fn-editor-prose .ProseMirror ul[data-type='taskList'] li > div {
+  flex: 1 1 auto;
+}
+
+.fn-editor-prose .ProseMirror ul[data-type='taskList'] li[data-checked='true'] > div {
+  text-decoration: line-through;
+  color: var(--fn-text-secondary);
+}
+
+.fn-editor-prose .ProseMirror blockquote {
+  border-left: 3px solid var(--fn-accent);
+  padding-left: 0.85em;
+  margin: 0.55em 0;
+  color: var(--fn-text-secondary);
+  font-style: italic;
+}
+
+.fn-editor-prose .ProseMirror code {
+  background-color: var(--fn-bg-secondary);
+  border: 1px solid var(--fn-border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-family: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.fn-editor-prose .ProseMirror pre {
+  background-color: var(--fn-bg-secondary);
+  border: 1px solid var(--fn-border);
+  border-radius: 8px;
+  padding: 0.75em 0.9em;
+  margin: 0.6em 0;
+  overflow-x: auto;
+  font-family: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+
+.fn-editor-prose .ProseMirror pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.fn-editor-prose .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--fn-border);
+  margin: 0.9em 0;
+}
+
+.fn-editor-prose .ProseMirror a {
+  color: #b45309;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.fn-theme-root.dark .fn-editor-prose .ProseMirror a {
+  color: #facc15;
+}
+
+.fn-editor-prose .ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 0.5em 0;
+  border: 1px solid var(--fn-border);
+}
+
+.fn-editor-prose .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.6em 0;
+  overflow: hidden;
+  table-layout: fixed;
+}
+
+.fn-editor-prose .ProseMirror th,
+.fn-editor-prose .ProseMirror td {
+  border: 1px solid var(--fn-border);
+  padding: 6px 8px;
+  vertical-align: top;
+  min-width: 60px;
+}
+
+.fn-editor-prose .ProseMirror th {
+  background-color: var(--fn-bg-secondary);
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .fn-theme-root *,
+  .fn-theme-root *::before,
+  .fn-theme-root *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
